@@ -1,0 +1,185 @@
+/* 🌙 Tsukikage Nightwave Edition — style.css */
+/* Dizayn: minimal + futuristik ay işığı effekti */
+
+/* === Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --bg-dark: #050510;
+  --accent-blue: #4f9dff;
+  --accent-purple: #8a5cff;
+  --text-light: #f1f1f1;
+  --text-dim: #a0a0c0;
+  --card-bg: rgba(25, 25, 45, 0.8);
+}
+
+/* === Ümumi quruluş === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-light);
+  background: var(--bg-dark);
+  overflow-x: hidden;
+}
+
+/* 🌌 Animated Background Layers */
+.stars, .twinkling, .moon {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0;
+  z-index: -3;
+}
+
+/* 🌠 Ulduzlar */
+.stars {
+  background: url('images/bg.png') repeat;
+  animation: moveStars 200s linear infinite;
+}
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+/* ✨ Parlayan hava (twinkling layer) */
+.twinkling {
+  background: url('images/bg.png') repeat;
+  animation: moveTwinkle 120s linear infinite;
+  z-index: -2;
+  opacity: 0.3;
+}
+@keyframes moveTwinkle {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+/* 🌙 Ay */
+.moon {
+  background: radial-gradient(circle at 70% 20%, #fff 0%, rgba(255,255,255,0.1) 60%);
+  opacity: 0.05;
+  z-index: -1;
+}
+
+/* === Navbar === */
+.tsukikage-navbar {
+  background: rgba(10, 10, 18, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(79, 157, 255, 0.3);
+  transition: background 0.4s ease;
+}
+
+.tsukikage-navbar:hover {
+  background: rgba(20, 20, 40, 0.85);
+}
+
+.navbar-brand img {
+  filter: drop-shadow(0 0 8px var(--accent-blue)) drop-shadow(0 0 15px var(--accent-purple));
+  transition: 0.4s ease;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 18px var(--accent-purple)) drop-shadow(0 0 25px var(--accent-blue));
+}
+
+/* === Düymələr === */
+.btn-tsukikage {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(79,157,255,0.3);
+}
+
+.btn-tsukikage:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(138, 92, 255, 0.6);
+}
+
+.btn-lang {
+  background: transparent;
+  border: 1px solid rgba(79,157,255,0.4);
+  color: #a0bfff;
+  border-radius: 10px;
+  padding: 6px 12px;
+  transition: 0.3s;
+}
+
+.btn-lang:hover {
+  background: rgba(79,157,255,0.15);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(79,157,255,0.3);
+}
+
+/* === Hero Bölməsi === */
+.hero {
+  height: 100vh;
+  text-align: center;
+  padding-top: 180px;
+  background: transparent;
+}
+
+.glow-text {
+  color: #fff;
+  text-shadow: 0 0 15px var(--accent-blue), 0 0 25px var(--accent-purple);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px var(--accent-blue), 0 0 20px var(--accent-purple); }
+  to { text-shadow: 0 0 25px var(--accent-blue), 0 0 40px var(--accent-purple); }
+}
+
+/* === About Bölməsi === */
+.about {
+  background: rgba(15, 15, 30, 0.7);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(79,157,255,0.2);
+  border-bottom: 1px solid rgba(79,157,255,0.2);
+}
+
+.about h2 {
+  color: var(--accent-blue);
+  text-shadow: 0 0 15px rgba(79,157,255,0.6);
+}
+
+/* === Services Bölməsi === */
+.services {
+  background: rgba(10, 10, 25, 0.8);
+  border-top: 1px solid rgba(138,92,255,0.2);
+}
+
+.service-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 25px;
+  color: #fff;
+  transition: 0.3s ease;
+  box-shadow: 0 0 20px rgba(79,157,255,0.15);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(138,92,255,0.3);
+}
+
+.service-card .icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px var(--accent-blue);
+}
+
+/* === Footer === */
+footer {
+  background: rgba(10,10,18,0.8);
+  border-top: 1px solid rgba(79,157,255,0.2);
+  color: var(--text-dim);
+}
+
+footer a:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
